@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 26/11/2026 às 06:01
--- Versão do servidor: 10.11.19-MariaDB
--- Versão do PHP: 8.5.13
+-- Tempo de geração: 26-Nov-2026 às 18:59
+-- Versão do servidor: 10.4.27-MariaDB
+-- versão do PHP: 8.0.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `atividades_padrao`
+-- Estrutura da tabela `atividades_padrao`
 --
 
 CREATE TABLE `atividades_padrao` (
@@ -35,7 +35,7 @@ CREATE TABLE `atividades_padrao` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `atividades_padrao`
+-- Extraindo dados da tabela `atividades_padrao`
 --
 
 INSERT INTO `atividades_padrao` (`id`, `nome`, `categoria`, `emoji`) VALUES
@@ -59,7 +59,7 @@ INSERT INTO `atividades_padrao` (`id`, `nome`, `categoria`, `emoji`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `checklist_jornada`
+-- Estrutura da tabela `checklist_jornada`
 --
 
 CREATE TABLE `checklist_jornada` (
@@ -70,7 +70,7 @@ CREATE TABLE `checklist_jornada` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `checklist_jornada`
+-- Extraindo dados da tabela `checklist_jornada`
 --
 
 INSERT INTO `checklist_jornada` (`id`, `usuario_id`, `etapa_atual`, `atualizado_em`) VALUES
@@ -79,7 +79,7 @@ INSERT INTO `checklist_jornada` (`id`, `usuario_id`, `etapa_atual`, `atualizado_
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `checklist_tarefas`
+-- Estrutura da tabela `checklist_tarefas`
 --
 
 CREATE TABLE `checklist_tarefas` (
@@ -93,7 +93,7 @@ CREATE TABLE `checklist_tarefas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `checklist_tarefas`
+-- Extraindo dados da tabela `checklist_tarefas`
 --
 
 INSERT INTO `checklist_tarefas` (`id`, `usuario_id`, `etapa`, `titulo`, `status`, `personalizada`, `criada_em`) VALUES
@@ -132,7 +132,7 @@ INSERT INTO `checklist_tarefas` (`id`, `usuario_id`, `etapa`, `titulo`, `status`
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `configuracoes`
+-- Estrutura da tabela `configuracoes`
 --
 
 CREATE TABLE `configuracoes` (
@@ -143,7 +143,7 @@ CREATE TABLE `configuracoes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `configuracoes`
+-- Extraindo dados da tabela `configuracoes`
 --
 
 INSERT INTO `configuracoes` (`id`, `chave`, `valor`, `atualizado_em`) VALUES
@@ -170,7 +170,7 @@ INSERT INTO `configuracoes` (`id`, `chave`, `valor`, `atualizado_em`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `contatos_medicos`
+-- Estrutura da tabela `contatos_medicos`
 --
 
 CREATE TABLE `contatos_medicos` (
@@ -184,7 +184,7 @@ CREATE TABLE `contatos_medicos` (
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `contatos_profissionais`
+-- Estrutura da tabela `contatos_profissionais`
 --
 
 CREATE TABLE `contatos_profissionais` (
@@ -196,7 +196,7 @@ CREATE TABLE `contatos_profissionais` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `contatos_profissionais`
+-- Extraindo dados da tabela `contatos_profissionais`
 --
 
 INSERT INTO `contatos_profissionais` (`id`, `usuario_id`, `profissional_id`, `primeiro_contato`, `ultimo_contato`) VALUES
@@ -205,7 +205,7 @@ INSERT INTO `contatos_profissionais` (`id`, `usuario_id`, `profissional_id`, `pr
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `favoritos`
+-- Estrutura da tabela `favoritos`
 --
 
 CREATE TABLE `favoritos` (
@@ -221,7 +221,7 @@ CREATE TABLE `favoritos` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `favoritos`
+-- Extraindo dados da tabela `favoritos`
 --
 
 INSERT INTO `favoritos` (`id`, `usuario_id`, `tipo`, `item_id`, `titulo`, `url`, `medico_nome`, `especialidade`, `criado_em`) VALUES
@@ -235,7 +235,7 @@ INSERT INTO `favoritos` (`id`, `usuario_id`, `tipo`, `item_id`, `titulo`, `url`,
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `preferencias_usuario`
+-- Estrutura da tabela `preferencias_usuario`
 --
 
 CREATE TABLE `preferencias_usuario` (
@@ -253,7 +253,7 @@ CREATE TABLE `preferencias_usuario` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `preferencias_usuario`
+-- Extraindo dados da tabela `preferencias_usuario`
 --
 
 INSERT INTO `preferencias_usuario` (`id`, `usuario_id`, `modo_escuro`, `reduzir_animacoes`, `tamanho_fonte`, `daltonismo`, `notificacoes_sistema`, `notificacoes_lembretes`, `notificacoes_novidades`, `notificacoes_navegador`, `atualizado_em`) VALUES
@@ -316,12 +316,13 @@ INSERT INTO `preferencias_usuario` (`id`, `usuario_id`, `modo_escuro`, `reduzir_
 (0, 7, 0, 0, 'normal', 'nenhum', 1, 1, 1, 0, '2026-10-22 03:44:55'),
 (0, 7, 0, 0, 'normal', 'nenhum', 1, 1, 1, 0, '2026-10-23 21:56:29'),
 (0, 7, 0, 0, 'normal', 'nenhum', 1, 1, 1, 0, '2026-11-26 04:15:44'),
-(0, 7, 0, 0, 'normal', 'nenhum', 1, 1, 1, 0, '2026-11-26 04:23:26');
+(0, 7, 0, 0, 'normal', 'nenhum', 1, 1, 1, 0, '2026-11-26 04:23:26'),
+(0, 7, 0, 0, 'normal', 'nenhum', 1, 1, 1, 0, '2026-11-26 17:29:25');
 
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `profissionais`
+-- Estrutura da tabela `profissionais`
 --
 
 CREATE TABLE `profissionais` (
@@ -341,7 +342,7 @@ CREATE TABLE `profissionais` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `profissionais`
+-- Extraindo dados da tabela `profissionais`
 --
 
 INSERT INTO `profissionais` (`id`, `nome`, `especialidade`, `descricao`, `telefone`, `whatsapp`, `foto`, `ativo`, `endereco`, `site`, `convenios`, `atendimento`, `valor_consulta`) VALUES
@@ -359,7 +360,7 @@ INSERT INTO `profissionais` (`id`, `nome`, `especialidade`, `descricao`, `telefo
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `recuperacao_senha`
+-- Estrutura da tabela `recuperacao_senha`
 --
 
 CREATE TABLE `recuperacao_senha` (
@@ -372,7 +373,7 @@ CREATE TABLE `recuperacao_senha` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `recuperacao_senha`
+-- Extraindo dados da tabela `recuperacao_senha`
 --
 
 INSERT INTO `recuperacao_senha` (`id`, `usuario_id`, `codigo_hash`, `expira_em`, `usado`, `criado_em`) VALUES
@@ -385,7 +386,7 @@ INSERT INTO `recuperacao_senha` (`id`, `usuario_id`, `codigo_hash`, `expira_em`,
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `rotinas`
+-- Estrutura da tabela `rotinas`
 --
 
 CREATE TABLE `rotinas` (
@@ -396,7 +397,7 @@ CREATE TABLE `rotinas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `rotinas`
+-- Extraindo dados da tabela `rotinas`
 --
 
 INSERT INTO `rotinas` (`id`, `usuario_id`, `nome`, `criada_em`) VALUES
@@ -405,7 +406,7 @@ INSERT INTO `rotinas` (`id`, `usuario_id`, `nome`, `criada_em`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `rotina_itens`
+-- Estrutura da tabela `rotina_itens`
 --
 
 CREATE TABLE `rotina_itens` (
@@ -419,7 +420,7 @@ CREATE TABLE `rotina_itens` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `rotina_itens`
+-- Extraindo dados da tabela `rotina_itens`
 --
 
 INSERT INTO `rotina_itens` (`id`, `rotina_id`, `titulo`, `emoji`, `imagem`, `horario`, `ordem`) VALUES
@@ -428,7 +429,7 @@ INSERT INTO `rotina_itens` (`id`, `rotina_id`, `titulo`, `emoji`, `imagem`, `hor
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `rotina_progresso`
+-- Estrutura da tabela `rotina_progresso`
 --
 
 CREATE TABLE `rotina_progresso` (
@@ -437,7 +438,7 @@ CREATE TABLE `rotina_progresso` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `rotina_progresso`
+-- Extraindo dados da tabela `rotina_progresso`
 --
 
 INSERT INTO `rotina_progresso` (`item_id`, `dia`) VALUES
@@ -446,7 +447,7 @@ INSERT INTO `rotina_progresso` (`item_id`, `dia`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `trajetoria_checklists`
+-- Estrutura da tabela `trajetoria_checklists`
 --
 
 CREATE TABLE `trajetoria_checklists` (
@@ -459,7 +460,7 @@ CREATE TABLE `trajetoria_checklists` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `trajetoria_checklists`
+-- Extraindo dados da tabela `trajetoria_checklists`
 --
 
 INSERT INTO `trajetoria_checklists` (`id`, `usuario_id`, `titulo`, `descricao`, `icone`, `ordem`) VALUES
@@ -471,7 +472,7 @@ INSERT INTO `trajetoria_checklists` (`id`, `usuario_id`, `titulo`, `descricao`, 
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `trajetoria_itens`
+-- Estrutura da tabela `trajetoria_itens`
 --
 
 CREATE TABLE `trajetoria_itens` (
@@ -483,7 +484,7 @@ CREATE TABLE `trajetoria_itens` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `trajetoria_itens`
+-- Extraindo dados da tabela `trajetoria_itens`
 --
 
 INSERT INTO `trajetoria_itens` (`id`, `checklist_id`, `etapa`, `concluida`, `ordem`) VALUES
@@ -514,7 +515,7 @@ INSERT INTO `trajetoria_itens` (`id`, `checklist_id`, `etapa`, `concluida`, `ord
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `trajetoria_registros`
+-- Estrutura da tabela `trajetoria_registros`
 --
 
 CREATE TABLE `trajetoria_registros` (
@@ -531,7 +532,7 @@ CREATE TABLE `trajetoria_registros` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `trajetoria_registros`
+-- Extraindo dados da tabela `trajetoria_registros`
 --
 
 INSERT INTO `trajetoria_registros` (`id`, `usuario_id`, `titulo`, `tipo`, `data_registro`, `profissional`, `local`, `descricao`, `foto`, `criado_em`) VALUES
@@ -540,7 +541,7 @@ INSERT INTO `trajetoria_registros` (`id`, `usuario_id`, `titulo`, `tipo`, `data_
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `usuarios`
+-- Estrutura da tabela `usuarios`
 --
 
 CREATE TABLE `usuarios` (
@@ -553,7 +554,7 @@ CREATE TABLE `usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `usuarios`
+-- Extraindo dados da tabela `usuarios`
 --
 
 INSERT INTO `usuarios` (`id`, `nome`, `email`, `senha`, `data_cadastro`, `foto`) VALUES
@@ -570,99 +571,99 @@ INSERT INTO `usuarios` (`id`, `nome`, `email`, `senha`, `data_cadastro`, `foto`)
 --
 
 --
--- Índices de tabela `atividades_padrao`
+-- Índices para tabela `atividades_padrao`
 --
 ALTER TABLE `atividades_padrao`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices de tabela `checklist_jornada`
+-- Índices para tabela `checklist_jornada`
 --
 ALTER TABLE `checklist_jornada`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `usuario_unico` (`usuario_id`);
 
 --
--- Índices de tabela `checklist_tarefas`
+-- Índices para tabela `checklist_tarefas`
 --
 ALTER TABLE `checklist_tarefas`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_usuario_etapa` (`usuario_id`,`etapa`);
 
 --
--- Índices de tabela `contatos_profissionais`
+-- Índices para tabela `contatos_profissionais`
 --
 ALTER TABLE `contatos_profissionais`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `usuario_profissional` (`usuario_id`,`profissional_id`);
 
 --
--- Índices de tabela `favoritos`
+-- Índices para tabela `favoritos`
 --
 ALTER TABLE `favoritos`
   ADD KEY `idx_favoritos_usuario_tipo` (`usuario_id`,`tipo`),
   ADD KEY `idx_favoritos_item` (`item_id`);
 
 --
--- Índices de tabela `profissionais`
+-- Índices para tabela `profissionais`
 --
 ALTER TABLE `profissionais`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices de tabela `recuperacao_senha`
+-- Índices para tabela `recuperacao_senha`
 --
 ALTER TABLE `recuperacao_senha`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices de tabela `rotinas`
+-- Índices para tabela `rotinas`
 --
 ALTER TABLE `rotinas`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices de tabela `rotina_itens`
+-- Índices para tabela `rotina_itens`
 --
 ALTER TABLE `rotina_itens`
   ADD PRIMARY KEY (`id`),
   ADD KEY `rotina_id` (`rotina_id`);
 
 --
--- Índices de tabela `rotina_progresso`
+-- Índices para tabela `rotina_progresso`
 --
 ALTER TABLE `rotina_progresso`
   ADD PRIMARY KEY (`item_id`,`dia`);
 
 --
--- Índices de tabela `trajetoria_checklists`
+-- Índices para tabela `trajetoria_checklists`
 --
 ALTER TABLE `trajetoria_checklists`
   ADD PRIMARY KEY (`id`),
   ADD KEY `usuario_id` (`usuario_id`);
 
 --
--- Índices de tabela `trajetoria_itens`
+-- Índices para tabela `trajetoria_itens`
 --
 ALTER TABLE `trajetoria_itens`
   ADD PRIMARY KEY (`id`),
   ADD KEY `checklist_id` (`checklist_id`);
 
 --
--- Índices de tabela `trajetoria_registros`
+-- Índices para tabela `trajetoria_registros`
 --
 ALTER TABLE `trajetoria_registros`
   ADD PRIMARY KEY (`id`),
   ADD KEY `usuario_id` (`usuario_id`);
 
 --
--- Índices de tabela `usuarios`
+-- Índices para tabela `usuarios`
 --
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT para tabelas despejadas
+-- AUTO_INCREMENT de tabelas despejadas
 --
 
 --
@@ -738,35 +739,35 @@ ALTER TABLE `usuarios`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
--- Restrições para tabelas despejadas
+-- Restrições para despejos de tabelas
 --
 
 --
--- Restrições para tabelas `rotina_itens`
+-- Limitadores para a tabela `rotina_itens`
 --
 ALTER TABLE `rotina_itens`
   ADD CONSTRAINT `rotina_itens_ibfk_1` FOREIGN KEY (`rotina_id`) REFERENCES `rotinas` (`id`) ON DELETE CASCADE;
 
 --
--- Restrições para tabelas `rotina_progresso`
+-- Limitadores para a tabela `rotina_progresso`
 --
 ALTER TABLE `rotina_progresso`
   ADD CONSTRAINT `rotina_progresso_ibfk_1` FOREIGN KEY (`item_id`) REFERENCES `rotina_itens` (`id`) ON DELETE CASCADE;
 
 --
--- Restrições para tabelas `trajetoria_checklists`
+-- Limitadores para a tabela `trajetoria_checklists`
 --
 ALTER TABLE `trajetoria_checklists`
   ADD CONSTRAINT `trajetoria_checklists_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;
 
 --
--- Restrições para tabelas `trajetoria_itens`
+-- Limitadores para a tabela `trajetoria_itens`
 --
 ALTER TABLE `trajetoria_itens`
   ADD CONSTRAINT `trajetoria_itens_ibfk_1` FOREIGN KEY (`checklist_id`) REFERENCES `trajetoria_checklists` (`id`) ON DELETE CASCADE;
 
 --
--- Restrições para tabelas `trajetoria_registros`
+-- Limitadores para a tabela `trajetoria_registros`
 --
 ALTER TABLE `trajetoria_registros`
   ADD CONSTRAINT `trajetoria_registros_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;

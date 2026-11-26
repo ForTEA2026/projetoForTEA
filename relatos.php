@@ -220,7 +220,7 @@
                     </div>
 
                     <div class="materia-foto">
-                        <img src="img/relato-pai.jpg"
+                        <img src="img/relato-pai.png"
                              alt="Pai e filho passando um momento juntos">
                     </div>
 
@@ -274,7 +274,7 @@
                     </div>
 
                     <div class="materia-foto">
-                        <img src="img/relato-irmaos.jpg"
+                        <img src="img/relato-irmaos.png"
                              alt="Irmãos compartilhando um momento">
                     </div>
 
@@ -327,7 +327,7 @@
                     </div>
 
                     <div class="materia-foto">
-                        <img src="img/relato-autonomia.jpg"
+                        <img src="img/relato-autonomia.png"
                              alt="Pessoa adulta em ambiente cotidiano">
                     </div>
 
@@ -380,7 +380,7 @@
                     </div>
 
                     <div class="materia-foto">
-                        <img src="img/relato-acolhimento.jpg"
+                        <img src="img/relato-acolhimento.png"
                              alt="Família reunida em momento de carinho">
                     </div>
 
