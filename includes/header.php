@@ -452,6 +452,16 @@ new window.VLibras.Widget(
                 </a>
             </li>
 
+            <?php /* Itens vazios no final: o CSS esconde os 2 últimos <li> do menu.
+                     Não remova, senão FAQ e Contato somem. */ ?>
+            <li>
+                <a href="relatos.php"></a>
+            </li>
+
+            <li>
+                <a href="material.php"></a>
+            </li>
+
 
             
 
