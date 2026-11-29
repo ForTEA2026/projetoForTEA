@@ -54,7 +54,7 @@ function categoriaDoProfissional($especialidade, $categorias) {
 ?>
 
 <link rel="stylesheet" href="../css/estilo.css">
-<link rel="stylesheet" href="css/profissionais-responsivo.css">
+
 
 <style>
 
@@ -616,7 +616,212 @@ function categoriaDoProfissional($especialidade, $categorias) {
     }
 }
 
+/* ==========================================================
+   Responsividade da página Profissionais
+   Carregar DEPOIS do <style> da própria página.
+   ========================================================== */
+
+.profissionais-page {
+    overflow-x: hidden;
+}
+
+.profissionais-page img {
+    max-width: 100%;
+}
+
+.profissionais-container,
+.prof-bloco-container {
+    width: 92%;
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Quantas colunas couberem (2 no desktop, 1 no tablet/celular) */
+.profissionais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 20px;
+}
+
+.profissional-card {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.profissional-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profissional-acoes a {
+    min-height: 40px;
+}
+
+.especialidades-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.dicas-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+
+    .profissionais-titulo h2 {
+        font-size: clamp(1.6rem, 5vw, 2rem);
+    }
+
+    .prof-bloco-titulo h2 {
+        font-size: 1.6rem;
+    }
+
+}
+
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 700px) {
+
+    .profissionais-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* Foto em cima, informações embaixo */
+    .profissional-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .profissional-foto {
+        width: 100% !important;
+        max-width: none !important;
+        height: 220px !important;
+        flex: none !important;
+    }
+
+    .profissional-foto img,
+    .profissional-foto .sem-foto {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+    }
+
+    /* Coração sobre a foto, com fundo para aparecer bem */
+    .btn-fav-prof {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .94);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+        font-size: 1.15rem;
+        z-index: 2;
+    }
+
+    .profissional-info h3 {
+        padding-right: 0;
+    }
+
+    /* Botões grandes e fáceis de tocar */
+    .profissional-acoes {
+        flex-direction: column;
+    }
+
+    .profissional-acoes a {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        padding: 12px 14px;
+        font-size: 13px;
+        min-height: 44px;
+    }
+
+    .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Busca e filtros */
+    .filtro-barra {
+        margin-bottom: 22px;
+    }
+
+    .filtro-busca input {
+        height: 48px;
+        font-size: 16px; /* evita o zoom automático do iPhone */
+    }
+
+    .chip-filtro {
+        padding: 8px 13px;
+        font-size: 0.8rem;
+    }
+
+    /* Blocos informativos */
+    .prof-bloco {
+        padding: 44px 0;
+    }
+
+    .prof-bloco-titulo {
+        margin-bottom: 28px;
+    }
+
+    .prof-bloco-titulo h2 {
+        font-size: 1.45rem;
+    }
+
+    .especialidade-card,
+    .dica-card,
+    .ajuda-card {
+        padding: 22px 18px;
+    }
+
+    .nota-diagnostico,
+    .prof-aviso {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .sem-resultado {
+        padding: 24px 18px;
+    }
+
+}
+
+
+/* ---------- Celular pequeno ---------- */
+
+@media (max-width: 380px) {
+
+    .profissional-foto {
+        height: 190px !important;
+    }
+
+    .prof-bloco-titulo h2 {
+        font-size: 1.3rem;
+    }
+
+    .btn-ajuda {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+}
+
 </style>
+
 
 <?php
 
