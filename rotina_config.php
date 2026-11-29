@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $config = file_exists(__DIR__ . '/config.local.php')
     ? require __DIR__ . '/config.local.php'
@@ -24,10 +26,10 @@ if ($host !== 'localhost' && $host !== '127.0.0.1') {
         : __DIR__ . '/../ca.pem';
 
     if (file_exists($ca)) {
-        $opcoes[PDO::MYSQL_ATTR_SSL_CA] = $ca;
-    } else {
-        $opcoes[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
-    }
+    $opcoes[defined('Pdo\Mysql::ATTR_SSL_CA') ? constant('Pdo\Mysql::ATTR_SSL_CA') : PDO::MYSQL_ATTR_SSL_CA] = $ca;
+} else {
+    $opcoes[defined('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') ? constant('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+}
 
 }
 
