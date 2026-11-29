@@ -701,3 +701,13 @@ body {
     }
 
 }
+
+.mensagem-erro {
+    background: #ffe5e5;
+    color: #c0392b;
+    border: 1px solid #f5b7b1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}

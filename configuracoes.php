@@ -5,31 +5,33 @@ session_start();
 require_once "conexao.php";
 
 
-if (!isset($_SESSION['usuario_id'])) {
-
-    header("Location: login.php");
-    exit;
-
-}
-
-$usuarioId = (int) $_SESSION['usuario_id'];
+$logado    = isset($_SESSION['usuario_id']);
+$usuarioId = $logado ? (int) $_SESSION['usuario_id'] : 0;
 
 $sucesso = '';
 $erro = '';
 
+if (($_GET['salvo'] ?? '') === 'aparencia') {
+    $sucesso = "Aparência salva!";
+}
 
-$stmt = $conexao->prepare(
-    "INSERT IGNORE INTO preferencias_usuario (usuario_id)
-     VALUES (?)"
-);
 
-if ($stmt) {
+if ($logado) {
 
-    $stmt->bind_param("i", $usuarioId);
+    $stmt = $conexao->prepare(
+        "INSERT IGNORE INTO preferencias_usuario (usuario_id)
+         VALUES (?)"
+    );
 
-    $stmt->execute();
+    if ($stmt) {
 
-    $stmt->close();
+        $stmt->bind_param("i", $usuarioId);
+
+        $stmt->execute();
+
+        $stmt->close();
+
+    }
 
 }
 
@@ -39,9 +41,78 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $secao = $_POST['secao'] ?? '';
 
 
+    /* Visitante não pode mexer em notificações nem em senha */
+
+    if (!$logado && in_array($secao, ['notificacoes', 'privacidade'], true)) {
+
+        header("Location: login.php");
+        exit;
+
+    }
+
+
+    /* ---------- APARÊNCIA (visitante e logado) ---------- */
+
+    if ($secao === 'aparencia') {
+
+        $modoEscuro = isset($_POST['modo_escuro']) ? 1 : 0;
+        $reduzir    = isset($_POST['reduzir_animacoes']) ? 1 : 0;
+
+        $tamanho = $_POST['tamanho_fonte'] ?? 'normal';
+
+        if (!in_array($tamanho, ['pequena', 'normal', 'grande', 'muito_grande'], true)) {
+            $tamanho = 'normal';
+        }
+
+        $dalt = $_POST['daltonismo'] ?? 'nenhum';
+
+        if (!in_array($dalt, ['nenhum', 'protanopia', 'deuteranopia', 'tritanopia', 'acromatopsia'], true)) {
+            $dalt = 'nenhum';
+        }
+
+        if ($logado) {
+
+            $stmt = $conexao->prepare(
+                "UPDATE preferencias_usuario
+                 SET modo_escuro = ?, reduzir_animacoes = ?, tamanho_fonte = ?, daltonismo = ?
+                 WHERE usuario_id = ?"
+            );
+
+            if ($stmt) {
+                $stmt->bind_param("iissi", $modoEscuro, $reduzir, $tamanho, $dalt, $usuarioId);
+                $stmt->execute();
+                $stmt->close();
+            }
+
+        } else {
+
+            setcookie(
+                'prefs_visitante',
+                json_encode([
+                    'modo_escuro'       => $modoEscuro,
+                    'reduzir_animacoes' => $reduzir,
+                    'tamanho_fonte'     => $tamanho,
+                    'daltonismo'        => $dalt
+                ]),
+                [
+                    'expires'  => time() + 60 * 60 * 24 * 365,
+                    'path'     => '/',
+                    'samesite' => 'Lax'
+                ]
+            );
+
+        }
+
+        // Redireciona para o header já ler as preferências novas
+        header("Location: configuracoes.php?salvo=aparencia");
+        exit;
+
+    }
+
+
     /* ---------- NOTIFICAÇÕES ---------- */
 
-    if ($secao === 'notificacoes') {
+    elseif ($secao === 'notificacoes') {
 
         $notificacoesSistema   = isset($_POST['notificacoes_sistema']) ? 1 : 0;
         $notificacoesLembretes = isset($_POST['notificacoes_lembretes']) ? 1 : 0;
@@ -128,7 +199,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bind_param("si", $novoHash, $usuarioId);
 
                 if ($stmt->execute()) {
+
                     $sucesso = "Senha alterada com sucesso!";
+
+                    // Invalida os "lembrar de mim" antigos desta conta
+                    try {
+
+                        $stmtTokens = $conexao->prepare(
+                            "DELETE FROM login_tokens WHERE usuario_id = ?"
+                        );
+
+                        if ($stmtTokens) {
+                            $stmtTokens->bind_param("i", $usuarioId);
+                            $stmtTokens->execute();
+                            $stmtTokens->close();
+                        }
+
+                    } catch (Throwable $e) {
+                        // tabela login_tokens ainda não existe: ignora
+                    }
+
                 } else {
                     $erro = "Não foi possível alterar a senha.";
                 }
@@ -224,8 +314,10 @@ $notifAtivas = (int) $preferencias['notificacoes_sistema']
              + (int) $preferencias['notificacoes_novidades'];
 
 $nomeExibido = $_SESSION['nome'] ?? $_SESSION['usuario_nome'] ?? 'Usuário';
-$emailExibido = $_SESSION['email'] ?? '';
+$emailExibido = $_SESSION['email'] ?? $_SESSION['usuario_email'] ?? '';
 
+
+$tituloPagina = "Configurações";
 
 require_once "includes/header.php";
 
@@ -691,6 +783,8 @@ require_once "includes/header.php";
 
     <!-- RESUMO -->
 
+    <?php if ($logado): ?>
+
     <div class="config-resumo">
 
         <div class="config-resumo-avatar">
@@ -732,6 +826,27 @@ require_once "includes/header.php";
     </div>
 
 
+    <?php else: ?>
+
+    <div class="config-resumo">
+
+        <div class="config-resumo-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="config-resumo-info">
+            <h2>Você está navegando como visitante</h2>
+            <p>Entre ou crie uma conta para salvar favoritos e gerenciar seu perfil.</p>
+        </div>
+
+        <a href="login.php" class="config-resumo-botao">Entrar</a>
+        <a href="cadastro.php" class="config-resumo-botao">Cadastrar</a>
+
+    </div>
+
+    <?php endif; ?>
+
+
     <!-- BUSCA -->
 
     <div class="config-busca">
@@ -761,6 +876,8 @@ require_once "includes/header.php";
 
                 <nav class="lateral-links">
 
+                    <?php if ($logado): ?>
+
                     <a href="perfil.php">
                         <i class="fa-solid fa-user"></i> Meu perfil
                     </a>
@@ -782,6 +899,8 @@ require_once "includes/header.php";
                     <a href="minha-checklist.php">
                         <i class="fa-solid fa-list-check"></i> Minha checklist
                     </a>
+
+                    <?php endif; ?>
 
                     <a href="guia.php">
                         <i class="fa-solid fa-compass"></i> Guia para famílias
@@ -822,6 +941,33 @@ require_once "includes/header.php";
 
             <div class="config-card">
 
+
+                <!-- APARÊNCIA E ACESSIBILIDADE (todos) -->
+
+                <button
+                    type="button"
+                    class="config-item"
+                    data-busca="aparência acessibilidade modo escuro fonte tamanho daltonismo animações"
+                    onclick="abrirConfiguracao('aparencia')"
+                >
+
+                    <div class="config-icon">
+                        <i class="fa-solid fa-universal-access"></i>
+                    </div>
+
+                    <div class="config-info">
+                        <h3>Aparência e acessibilidade</h3>
+                        <p>Modo escuro, tamanho da fonte, cores e animações</p>
+                    </div>
+
+                    <div class="config-arrow">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+
+                </button>
+
+
+                <?php if ($logado): ?>
 
                 <!-- MINHA CONTA -->
 
@@ -929,6 +1075,9 @@ require_once "includes/header.php";
                     </div>
 
                 </button>
+
+
+                <?php endif; ?>
 
 
                 <!-- AJUDA -->
@@ -1060,6 +1209,29 @@ require_once "includes/header.php";
 </div>
 
 
+<?php
+function opcoesSelect($opcoes, $atual) {
+
+    $html = '';
+
+    foreach ($opcoes as $valor => $rotulo) {
+
+        $sel = ($valor === $atual) ? ' selected' : '';
+
+        $html .= "<option value=\"$valor\"$sel>$rotulo</option>";
+
+    }
+
+    return $html;
+
+}
+
+$prefModoEscuro  = (string) ($preferenciasUsuario['modo_escuro'] ?? 0) === '1';
+$prefReduzir     = (string) ($preferenciasUsuario['reduzir_animacoes'] ?? 0) === '1';
+$prefTamanhoFonte = $tamanhoFonte ?? 'normal';
+$prefDaltonismo   = $daltonismo ?? 'nenhum';
+?>
+
 <script>
 
 function abrirConfiguracao(tipo) {
@@ -1071,9 +1243,92 @@ function abrirConfiguracao(tipo) {
     let conteudo = '';
 
 
+    /* ---------- APARÊNCIA E ACESSIBILIDADE ---------- */
+
+    if (tipo === 'aparencia') {
+
+        titulo.innerText = 'Aparência e acessibilidade';
+
+        conteudo = `
+
+            <input type="hidden" name="secao" value="aparencia">
+
+            <div class="config-option">
+
+                <div>
+                    <strong>Modo escuro</strong>
+                    <p>Deixa o site mais escuro e confortável para os olhos.</p>
+                </div>
+
+                <label class="switch">
+                    <input
+                        type="checkbox"
+                        name="modo_escuro"
+                        <?= $prefModoEscuro ? 'checked' : '' ?>
+                    >
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="config-option">
+
+                <div>
+                    <strong>Reduzir animações</strong>
+                    <p>Diminui movimentos e transições na tela.</p>
+                </div>
+
+                <label class="switch">
+                    <input
+                        type="checkbox"
+                        name="reduzir_animacoes"
+                        <?= $prefReduzir ? 'checked' : '' ?>
+                    >
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="form-group">
+                <label>Tamanho da fonte</label>
+                <select name="tamanho_fonte">
+                    <?= opcoesSelect([
+                        'pequena'      => 'Pequena',
+                        'normal'       => 'Normal',
+                        'grande'       => 'Grande',
+                        'muito_grande' => 'Muito grande'
+                    ], $prefTamanhoFonte) ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Daltonismo</label>
+                <select name="daltonismo">
+                    <?= opcoesSelect([
+                        'nenhum'       => 'Nenhum',
+                        'protanopia'   => 'Protanopia',
+                        'deuteranopia' => 'Deuteranopia',
+                        'tritanopia'   => 'Tritanopia',
+                        'acromatopsia' => 'Acromatopsia'
+                    ], $prefDaltonismo) ?>
+                </select>
+            </div>
+
+            <?php if (!$logado): ?>
+                <p class="config-info-extra">
+                    Essas preferências ficam salvas neste navegador.
+                    Entre na sua conta para guardá-las no seu perfil.
+                </p>
+            <?php endif; ?>
+
+        `;
+
+    }
+
+
     /* ---------- MINHA CONTA ---------- */
 
-    if (tipo === 'conta') {
+    else if (tipo === 'conta') {
 
         titulo.innerText = 'Minha conta';
 

@@ -1,10 +1,7 @@
 <?php include 'includes/header.php';?>
 
 <link rel="stylesheet" href="css/estilo.css">
- <link
-        rel="stylesheet"
-        href="css/responsivo.css"
-    >
+<link rel="stylesheet" href="css/responsivo.css">
 
 <main>
 
@@ -663,6 +660,38 @@ document.addEventListener("DOMContentLoaded", function () {
     .conteudo-tea { grid-template-columns: 1fr; }
     .menu-lateral { position: static; }
     .diagnostico-passos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 850px) {
+
+    .sobre-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding-top: 50px !important;
+        padding-bottom: 60px !important;
+    }
+
+    .sobre-texto,
+    .sobre-imagem {
+        flex: none;
+        width: 100%;
+    }
+
+    .sobre-imagem {
+        order: -1; /* imagem em cima; apague esta linha para o texto vir primeiro */
+    }
+
+    .sobre-imagem img {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+    }
+
+    .sobre-texto h1 {
+        font-size: 1.9rem;
+    }
+
 }
 </style>
 

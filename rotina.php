@@ -3,13 +3,15 @@ $s = $pdo->prepare('SELECT r.*, (SELECT COUNT(*) FROM rotina_itens WHERE rotina_
 $s->execute([$uid]); $rotinas = $s->fetchAll();
 $prev = $pdo->prepare('SELECT emoji, imagem FROM rotina_itens WHERE rotina_id=? ORDER BY ordem, id LIMIT 4');
 if (file_exists(__DIR__ . '/conexao.php')) { include_once __DIR__ . '/conexao.php'; }
-include __DIR__ . '/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 <link rel="stylesheet" href="css/rotina.css">
  <link
         rel="stylesheet"
         href="css/responsivo.css"
     >
+
+    
 <div class="rotina-pagina">
 <div class="rv-wrap">
 

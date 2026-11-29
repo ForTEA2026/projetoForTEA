@@ -12,4 +12,15 @@ if ($conexao->connect_error) {
 }
 
 $conexao->set_charset("utf8");
+
+require_once __DIR__ . "/includes/lembrar_me.php";
+
+if (empty($_SESSION['usuario_id']) && !empty($_COOKIE['lembrar_me'])) {
+
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    loginAutomatico($conexao);
+}
 ?>

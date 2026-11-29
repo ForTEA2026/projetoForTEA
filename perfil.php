@@ -127,7 +127,7 @@ function iconeFavorito($tipo) {
     }
 }
 
-
+$tituloPagina = "Meu perfil";
 require_once "includes/header.php";
 
 ?>

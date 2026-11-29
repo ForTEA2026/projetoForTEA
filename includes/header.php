@@ -123,7 +123,18 @@ if (
 }
 
 
+if (!$usuarioId && isset($_COOKIE['prefs_visitante'])) {
 
+    $prefsCookie = json_decode($_COOKIE['prefs_visitante'], true);
+
+    if (is_array($prefsCookie)) {
+        $preferenciasUsuario = array_merge(
+            $preferenciasUsuario,
+            array_intersect_key($prefsCookie, $preferenciasUsuario)
+        );
+    }
+
+}
 
 $classesBody = [];
 
@@ -227,6 +238,11 @@ if ($daltonismo !== 'nenhum') {
 
 ?>
 
+<?php
+$tituloPagina   = $tituloPagina ?? '';
+$tituloCompleto = $tituloPagina !== '' ? $tituloPagina . ' | ForTEA' : 'ForTEA';
+?>
+
 <!DOCTYPE html>
 
 <html lang="pt-br">
@@ -279,7 +295,7 @@ if ($daltonismo !== 'nenhum') {
     >
 
 
-    <title>ForTEA</title>
+    <title><?= htmlspecialchars($tituloCompleto) ?></title>
 
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#2454A6">
@@ -407,43 +423,32 @@ new window.VLibras.Widget(
 
             <?php if ($nomeUsuario): ?>
 
-                <a href="rotina.php" class="usuario-logado">
-    <i class="fa-regular fa-calendar-check"></i>
-    Rotina
+    <a href="rotina.php" class="usuario-logado">
+        <i class="fa-regular fa-calendar-check"></i>
+        Rotina
+    </a>
+
+    <a href="perfil.php" class="usuario-logado">
+        <i class="fa-regular fa-user"></i>
+        <?= htmlspecialchars($nomeUsuario) ?>
+    </a>
+
+<?php else: ?>
+
+    <a href="login.php" aria-label="Entrar" title="Entrar">
+        <i class="fa-solid fa-circle-user"></i>
+    </a>
+
+<?php endif; ?>
+
+<a
+    href="configuracoes.php"
+    class="menu-configuracoes"
+    aria-label="Configurações"
+    title="Configurações"
+>
+    <i class="fa-solid fa-gear"></i>
 </a>
-
-                <a
-                    href="perfil.php"
-                    class="usuario-logado"
-                >
-
-                    <i class="fa-regular fa-user"></i>
-
-                    <?= htmlspecialchars(
-                        $nomeUsuario
-                    ) ?>
-
-                </a>
-
-                <a
-                    href="configuracoes.php"
-                    class="menu-configuracoes"
-                    aria-label="Configurações"
-                    title="Configurações"
-                >
-
-                    <i class="fa-solid fa-gear"></i>
-
-                </a>
-
-
-            <?php else: ?>
-
-             <a href="login.php">
-    <i class="fa-solid fa-circle-user"></i>
-        </a>
-
-            <?php endif; ?>
 
 
         </div>

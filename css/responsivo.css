@@ -316,3 +316,29 @@ a, button, input, select, textarea, label {
         user-select: text;
     }
 }
+
+@media (max-width: 850px) {
+
+    .container-principal .sobre-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .container-principal .sobre-banner .sobre-texto,
+    .container-principal .sobre-banner .sobre-imagem {
+        flex: none;
+        width: 100%;
+    }
+
+    .container-principal .sobre-banner .sobre-imagem {
+        order: -1; /* imagem em cima; apague esta linha para o texto vir primeiro */
+    }
+
+    .container-principal .sobre-banner .sobre-imagem img {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+    }
+
+}
