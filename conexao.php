@@ -1,5 +1,8 @@
 <?php
 
+ini_set('display_errors', '0');
+error_reporting(E_ALL);
+
 $config = file_exists(__DIR__ . '/config.local.php')
     ? require __DIR__ . '/config.local.php'
     : [];
