@@ -1,9 +1,14 @@
 <?php
 /*
- * Aplica as preferências salvas do usuário em TODAS as páginas:
+ * Aplica as preferências do usuário em TODAS as páginas:
  * modo escuro, tamanho da fonte e redução de animações.
  *
- * Como usar: no includes/header.php, antes do </head>, coloque:
+ * Funciona para quem está logada (preferências do banco) e para
+ * visitantes (preferências guardadas em cookie). O header.php já lê
+ * essas informações e entrega em $preferenciasUsuario; se esta variável
+ * não existir, o arquivo busca por conta própria.
+ *
+ * Como usar: no includes/header.php, depois do <body> (ou antes do </head>):
  *     <?php include __DIR__ . '/preferencias.php'; ?>
  */
 
@@ -17,7 +22,15 @@ $__prefs = [
     'tamanho_fonte'     => 'normal',
 ];
 
-if (!empty($_SESSION['usuario_id'])) {
+if (isset($preferenciasUsuario) && is_array($preferenciasUsuario)) {
+
+    // Já calculado pelo header.php (banco ou cookie do visitante)
+    $__prefs = array_merge(
+        $__prefs,
+        array_intersect_key($preferenciasUsuario, $__prefs)
+    );
+
+} elseif (!empty($_SESSION['usuario_id'])) {
 
     if (!isset($conexao)) {
         require_once __DIR__ . '/../conexao.php';
@@ -51,6 +64,14 @@ if (!empty($_SESSION['usuario_id'])) {
 
     }
 
+} elseif (isset($_COOKIE['prefs_visitante'])) {
+
+    $__cookie = json_decode($_COOKIE['prefs_visitante'], true);
+
+    if (is_array($__cookie)) {
+        $__prefs = array_merge($__prefs, array_intersect_key($__cookie, $__prefs));
+    }
+
 }
 
 $__tamanhos = [
@@ -61,8 +82,16 @@ $__tamanhos = [
 ];
 
 $__fonte  = $__tamanhos[$__prefs['tamanho_fonte']] ?? '16px';
-$__escuro = (int) $__prefs['modo_escuro'] === 1;
 $__semAni = (int) $__prefs['reduzir_animacoes'] === 1;
+
+/*
+ * A página de configurações tem o próprio tema escuro (body.modo-escuro
+ * no configuracoes.css). Se o filtro de inversão também fosse aplicado
+ * nela, o escuro seria invertido de volta para claro.
+ */
+$__paginaAtual = basename($_SERVER['SCRIPT_NAME'] ?? '');
+$__escuro = (int) $__prefs['modo_escuro'] === 1
+         && $__paginaAtual !== 'configuracoes.php';
 ?>
 <style id="fortea-preferencias">
 

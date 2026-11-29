@@ -14,116 +14,89 @@ $usuarioId =
     ?? null;
 
 
-
+/* ---------- Configurações do site (cores) ---------- */
 
 $configSite = [];
 
 if (isset($conexao)) {
 
-    $resultadoConfig = $conexao->query(
-        "SELECT chave, valor FROM configuracoes"
-    );
+    try {
 
-    if ($resultadoConfig) {
-
-        while ($row = $resultadoConfig->fetch_assoc()) {
-
-            $configSite[$row['chave']] = $row['valor'];
-
-        }
-
-    }
-
-}
-
-
-
-
-$corPrincipal =
-    $configSite['cor_principal']
-    ?? '#2454A6';
-
-$corSecundaria =
-    $configSite['cor_secundaria']
-    ?? '#193F80';
-
-
-
-
-$preferenciasUsuario = [
-
-    'modo_escuro' => 0,
-
-    'reduzir_animacoes' => 0,
-
-    'tamanho_fonte' => 'normal',
-
-    'daltonismo' => 'nenhum'
-
-];
-
-
-
-
-if (
-    $usuarioId &&
-    isset($conexao)
-) {
-
-    $stmtPreferencias = $conexao->prepare(
-
-        "SELECT
-            modo_escuro,
-            reduzir_animacoes,
-            tamanho_fonte,
-            daltonismo
-         FROM preferencias_usuario
-         WHERE usuario_id = ?
-         LIMIT 1"
-
-    );
-
-
-    if ($stmtPreferencias) {
-
-        $stmtPreferencias->bind_param(
-            "i",
-            $usuarioId
+        $resultadoConfig = $conexao->query(
+            "SELECT chave, valor FROM configuracoes"
         );
 
-        $stmtPreferencias->execute();
+        if ($resultadoConfig) {
 
-
-        $resultadoPreferencias =
-            $stmtPreferencias->get_result();
-
-
-        if (
-            $resultadoPreferencias &&
-            $resultadoPreferencias->num_rows > 0
-        ) {
-
-            $dadosPreferencias =
-                $resultadoPreferencias->fetch_assoc();
-
-
-            $preferenciasUsuario =
-                array_merge(
-                    $preferenciasUsuario,
-                    $dadosPreferencias
-                );
+            while ($row = $resultadoConfig->fetch_assoc()) {
+                $configSite[$row['chave']] = $row['valor'];
+            }
 
         }
 
-
-        $stmtPreferencias->close();
-
+    } catch (Throwable $e) {
+        // Se a tabela não existir, o site usa as cores padrão
+        error_log("header.php (configuracoes): " . $e->getMessage());
     }
 
 }
 
+$corPrincipal  = $configSite['cor_principal']  ?? '#2454A6';
+$corSecundaria = $configSite['cor_secundaria'] ?? '#193F80';
 
-if (!$usuarioId && isset($_COOKIE['prefs_visitante'])) {
+// Só aceita cores no formato #RGB, #RRGGBB...
+if (!preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $corPrincipal)) {
+    $corPrincipal = '#2454A6';
+}
+
+if (!preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $corSecundaria)) {
+    $corSecundaria = '#193F80';
+}
+
+
+/* ---------- Preferências (logada = banco, visitante = cookie) ---------- */
+
+$preferenciasUsuario = [
+    'modo_escuro'       => 0,
+    'reduzir_animacoes' => 0,
+    'tamanho_fonte'     => 'normal',
+    'daltonismo'        => 'nenhum'
+];
+
+if ($usuarioId && isset($conexao)) {
+
+    try {
+
+        $stmtPreferencias = $conexao->prepare(
+            "SELECT modo_escuro, reduzir_animacoes, tamanho_fonte, daltonismo
+             FROM preferencias_usuario
+             WHERE usuario_id = ?
+             LIMIT 1"
+        );
+
+        if ($stmtPreferencias) {
+
+            $stmtPreferencias->bind_param("i", $usuarioId);
+            $stmtPreferencias->execute();
+
+            $resultadoPreferencias = $stmtPreferencias->get_result();
+
+            if ($resultadoPreferencias && $resultadoPreferencias->num_rows > 0) {
+                $preferenciasUsuario = array_merge(
+                    $preferenciasUsuario,
+                    $resultadoPreferencias->fetch_assoc()
+                );
+            }
+
+            $stmtPreferencias->close();
+
+        }
+
+    } catch (Throwable $e) {
+        error_log("header.php (preferencias): " . $e->getMessage());
+    }
+
+} elseif (!$usuarioId && isset($_COOKIE['prefs_visitante'])) {
 
     $prefsCookie = json_decode($_COOKIE['prefs_visitante'], true);
 
@@ -136,118 +109,49 @@ if (!$usuarioId && isset($_COOKIE['prefs_visitante'])) {
 
 }
 
+
+/* ---------- Classes do <body> ---------- */
+
 $classesBody = [];
 
-
-
-
-if (
-    (string)$preferenciasUsuario['modo_escuro']
-    === '1'
-) {
-
-    $classesBody[] =
-        'modo-escuro';
-
+if ((string) $preferenciasUsuario['modo_escuro'] === '1') {
+    $classesBody[] = 'modo-escuro';
 }
 
-
-
-if (
-    (string)$preferenciasUsuario['reduzir_animacoes']
-    === '1'
-) {
-
-    $classesBody[] =
-        'reduzir-animacoes';
-
+if ((string) $preferenciasUsuario['reduzir_animacoes'] === '1') {
+    $classesBody[] = 'reduzir-animacoes';
 }
 
+$tamanhoFonte = $preferenciasUsuario['tamanho_fonte'];
 
-
-
-$tamanhosPermitidos = [
-
-    'pequena',
-    'normal',
-    'grande',
-    'muito_grande'
-
-];
-
-
-$tamanhoFonte =
-    $preferenciasUsuario['tamanho_fonte'];
-
-
-if (
-    !in_array(
-        $tamanhoFonte,
-        $tamanhosPermitidos,
-        true
-    )
-) {
-
-    $tamanhoFonte =
-        'normal';
-
+if (!in_array($tamanhoFonte, ['pequena', 'normal', 'grande', 'muito_grande'], true)) {
+    $tamanhoFonte = 'normal';
 }
 
+$classesBody[] = 'fonte-' . $tamanhoFonte;
 
-$classesBody[] =
-    'fonte-' . $tamanhoFonte;
+$daltonismo = $preferenciasUsuario['daltonismo'];
 
-
-
-
-$daltonismosPermitidos = [
-
-    'nenhum',
-    'protanopia',
-    'deuteranopia',
-    'tritanopia',
-    'acromatopsia'
-
-];
-
-
-$daltonismo =
-    $preferenciasUsuario['daltonismo'];
-
-
-if (
-    !in_array(
-        $daltonismo,
-        $daltonismosPermitidos,
-        true
-    )
-) {
-
-    $daltonismo =
-        'nenhum';
-
+if (!in_array($daltonismo, ['nenhum', 'protanopia', 'deuteranopia', 'tritanopia', 'acromatopsia'], true)) {
+    $daltonismo = 'nenhum';
 }
-
 
 if ($daltonismo !== 'nenhum') {
-
-    $classesBody[] =
-        'daltonismo-' . $daltonismo;
-
+    $classesBody[] = 'daltonismo-' . $daltonismo;
 }
 
-?>
 
-<?php
+/* ---------- Título da aba ---------- */
+/* Em cada página, antes do include do header:  $tituloPagina = "Sobre o TEA"; */
+
 $tituloPagina   = $tituloPagina ?? '';
 $tituloCompleto = $tituloPagina !== '' ? $tituloPagina . ' | ForTEA' : 'ForTEA';
+
 ?>
 
 <!DOCTYPE html>
 
 <html lang="pt-br">
-
-<?php include __DIR__ . '/preferencias.php'; ?>
 
 <head>
 
@@ -343,6 +247,8 @@ $tituloCompleto = $tituloPagina !== '' ? $tituloPagina . ' | ForTEA' : 'ForTEA';
 
     </style>
 
+    <?php include __DIR__ . '/preferencias.php'; ?>
+
 </head>
 
 
@@ -423,32 +329,32 @@ new window.VLibras.Widget(
 
             <?php if ($nomeUsuario): ?>
 
-    <a href="rotina.php" class="usuario-logado">
-        <i class="fa-regular fa-calendar-check"></i>
-        Rotina
-    </a>
+                <a href="rotina.php" class="usuario-logado">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    Rotina
+                </a>
 
-    <a href="perfil.php" class="usuario-logado">
-        <i class="fa-regular fa-user"></i>
-        <?= htmlspecialchars($nomeUsuario) ?>
-    </a>
+                <a href="perfil.php" class="usuario-logado">
+                    <i class="fa-regular fa-user"></i>
+                    <?= htmlspecialchars($nomeUsuario) ?>
+                </a>
 
-<?php else: ?>
+            <?php else: ?>
 
-    <a href="login.php" aria-label="Entrar" title="Entrar">
-        <i class="fa-solid fa-circle-user"></i>
-    </a>
+                <a href="login.php" aria-label="Entrar" title="Entrar">
+                    <i class="fa-solid fa-circle-user"></i>
+                </a>
 
-<?php endif; ?>
+            <?php endif; ?>
 
-<a
-    href="configuracoes.php"
-    class="menu-configuracoes"
-    aria-label="Configurações"
-    title="Configurações"
->
-    <i class="fa-solid fa-gear"></i>
-</a>
+            <a
+                href="configuracoes.php"
+                class="menu-configuracoes"
+                aria-label="Configurações"
+                title="Configurações"
+            >
+                <i class="fa-solid fa-gear"></i>
+            </a>
 
 
         </div>
@@ -546,18 +452,8 @@ new window.VLibras.Widget(
                 </a>
             </li>
 
-              <li>
-                <a href="relatos.php">
-                  
-                </a>
-            </li>
 
             
-              <li>
-                <a href="material.php">
-                  
-                </a>
-            </li>
 
 
         </ul>
