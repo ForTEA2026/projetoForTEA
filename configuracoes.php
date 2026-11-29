@@ -906,7 +906,7 @@ require_once "includes/header.php";
                         <i class="fa-solid fa-compass"></i> Guia para famílias
                     </a>
 
-                    <a href="Profissionais.php">
+                    <a href="profissionais.php">
                         <i class="fa-solid fa-user-doctor"></i> Profissionais
                     </a>
 
@@ -940,31 +940,6 @@ require_once "includes/header.php";
         <div class="config-principal">
 
             <div class="config-card">
-
-
-                <!-- APARÊNCIA E ACESSIBILIDADE (todos) -->
-
-                <button
-                    type="button"
-                    class="config-item"
-                    data-busca="aparência acessibilidade modo escuro fonte tamanho daltonismo animações"
-                    onclick="abrirConfiguracao('aparencia')"
-                >
-
-                    <div class="config-icon">
-                        <i class="fa-solid fa-universal-access"></i>
-                    </div>
-
-                    <div class="config-info">
-                        <h3>Aparência e acessibilidade</h3>
-                        <p>Modo escuro, tamanho da fonte, cores e animações</p>
-                    </div>
-
-                    <div class="config-arrow">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
-
-                </button>
 
 
                 <?php if ($logado): ?>
@@ -1243,92 +1218,9 @@ function abrirConfiguracao(tipo) {
     let conteudo = '';
 
 
-    /* ---------- APARÊNCIA E ACESSIBILIDADE ---------- */
-
-    if (tipo === 'aparencia') {
-
-        titulo.innerText = 'Aparência e acessibilidade';
-
-        conteudo = `
-
-            <input type="hidden" name="secao" value="aparencia">
-
-            <div class="config-option">
-
-                <div>
-                    <strong>Modo escuro</strong>
-                    <p>Deixa o site mais escuro e confortável para os olhos.</p>
-                </div>
-
-                <label class="switch">
-                    <input
-                        type="checkbox"
-                        name="modo_escuro"
-                        <?= $prefModoEscuro ? 'checked' : '' ?>
-                    >
-                    <span class="slider"></span>
-                </label>
-
-            </div>
-
-            <div class="config-option">
-
-                <div>
-                    <strong>Reduzir animações</strong>
-                    <p>Diminui movimentos e transições na tela.</p>
-                </div>
-
-                <label class="switch">
-                    <input
-                        type="checkbox"
-                        name="reduzir_animacoes"
-                        <?= $prefReduzir ? 'checked' : '' ?>
-                    >
-                    <span class="slider"></span>
-                </label>
-
-            </div>
-
-            <div class="form-group">
-                <label>Tamanho da fonte</label>
-                <select name="tamanho_fonte">
-                    <?= opcoesSelect([
-                        'pequena'      => 'Pequena',
-                        'normal'       => 'Normal',
-                        'grande'       => 'Grande',
-                        'muito_grande' => 'Muito grande'
-                    ], $prefTamanhoFonte) ?>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Daltonismo</label>
-                <select name="daltonismo">
-                    <?= opcoesSelect([
-                        'nenhum'       => 'Nenhum',
-                        'protanopia'   => 'Protanopia',
-                        'deuteranopia' => 'Deuteranopia',
-                        'tritanopia'   => 'Tritanopia',
-                        'acromatopsia' => 'Acromatopsia'
-                    ], $prefDaltonismo) ?>
-                </select>
-            </div>
-
-            <?php if (!$logado): ?>
-                <p class="config-info-extra">
-                    Essas preferências ficam salvas neste navegador.
-                    Entre na sua conta para guardá-las no seu perfil.
-                </p>
-            <?php endif; ?>
-
-        `;
-
-    }
-
-
     /* ---------- MINHA CONTA ---------- */
 
-    else if (tipo === 'conta') {
+    if (tipo === 'conta') {
 
         titulo.innerText = 'Minha conta';
 
