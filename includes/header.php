@@ -1,7 +1,14 @@
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+
+    if (headers_sent($arquivoSaida, $linhaSaida)) {
+        error_log("Saída começou em $arquivoSaida, linha $linhaSaida");
+        echo "<!-- saída começou em $arquivoSaida:$linhaSaida -->";
+    } else {
+        session_start();
+    }
+
 }
 
 $nomeUsuario =
