@@ -7,7 +7,7 @@ $padrao = $pdo->query('SELECT * FROM atividades_padrao ORDER BY categoria, nome'
 <?php
 // Carrega a conexão do site (usada pelo cabeçalho para tema e preferências) e o cabeçalho
 if (file_exists(__DIR__ . '/conexao.php')) { include_once __DIR__ . '/conexao.php'; }
-include __DIR__ . '/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 <link rel="stylesheet" href="css/rotina.css">
  <link
