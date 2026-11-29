@@ -54,6 +54,7 @@ function categoriaDoProfissional($especialidade, $categorias) {
 ?>
 
 <link rel="stylesheet" href="../css/estilo.css">
+<link rel="stylesheet" href="css/profissionais-responsivo.css">
 
 <style>
 
