@@ -12,7 +12,8 @@
  *     <?php include __DIR__ . '/preferencias.php'; ?>
  */
 
-if (session_status() === PHP_SESSION_NONE) {
+// Só abre a sessão se ainda der: depois que o HTML começou, session_start() gera erro
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
     session_start();
 }
 
