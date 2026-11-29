@@ -31,25 +31,6 @@ if (isset($_SESSION['usuario_id'])) {
 
 ?>
 
-<?php
-ini_set('display_errors', '0');
-error_reporting(E_ALL);
-ob_start();
-
-header('Content-Type: application/json; charset=utf-8');
-
-try {
-    // ... o código atual de curtir/descurtir fica aqui ...
-
-    ob_clean();
-    echo json_encode(['ok' => true /* , ...o que você já devolve */]);
-
-} catch (Throwable $e) {
-    error_log('curtir: ' . $e->getMessage());
-    ob_clean();
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'erro' => 'Erro no servidor']);
-}
 
 <style>
 /* ===== Fundo e topo ===== */
