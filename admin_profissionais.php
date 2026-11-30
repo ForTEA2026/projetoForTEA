@@ -207,10 +207,19 @@ include __DIR__ . '/includes/header.php';
     <?php endif; ?>
 
     <?php if (!$apiOk): ?>
-        <div class="adm-aviso erro">
-            Não consegui falar com a API. Se ela estava parada, espere cerca de 1 minuto e recarregue a página.
-        </div>
-    <?php endif; ?>
+    <div class="adm-aviso erro">
+        Não consegui falar com a API (código <?= (int) $resposta['status'] ?>).
+        <?= htmlspecialchars(api_erro($resposta)) ?>
+        <br>
+        <small>
+            Endereço usado: <?= htmlspecialchars(API_URL) ?>
+            · Chave configurada no site: <?= API_KEY !== '' ? 'sim' : 'não' ?>
+            <?php if (!empty($resposta['erro'])): ?>
+                · Detalhe: <?= htmlspecialchars($resposta['erro']) ?>
+            <?php endif; ?>
+        </small>
+    </div>
+<?php endif; ?>
 
 
     <!-- FORMULÁRIO -->
