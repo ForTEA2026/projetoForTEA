@@ -199,7 +199,7 @@ include __DIR__ . '/includes/header.php';
             <h1>Gerenciar profissionais</h1>
             <p>Cadastre, edite e controle quem aparece na página de profissionais.</p>
         </div>
-        <a class="adm-link" href="Profissionais.php"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver página pública</a>
+        <a class="adm-link" href="profissionais.php"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver página pública</a>
     </div>
 
     <?php if ($flash): ?>
