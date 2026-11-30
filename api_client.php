@@ -1,14 +1,20 @@
 <?php
-define('API_URL', 'http://localhost:8000');
+/*
+ * No Render, defina as variáveis de ambiente do SITE:
+ *   API_URL = https://api-fortea.onrender.com   (sem barra no final)
+ *   API_KEY = a mesma chave TEAFOR_API_KEY da API
+ * No XAMPP, sem variáveis, usa http://localhost:8000 e funciona como antes.
+ */
+define('API_URL', rtrim(getenv('API_URL') ?: 'https://api-fortea.onrender.com', '/'));
 
-
-define('API_KEY', getenv('TEAFOR_API_KEY') ?: '');
+define('API_KEY', trim(getenv('API_KEY') ?: getenv('TEAFOR_API_KEY') ?: ''));
 
 function api_request($metodo, $rota, $dados = null) {
     $ch = curl_init(API_URL . $rota);
     curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $metodo);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 70); // a API gratuita pode levar cerca de 1 min para acordar
 
     $cabecalhos = [];
     if (API_KEY !== '') {
@@ -59,7 +65,7 @@ function api_progresso_excluir($item_id, $dia) {
 // Texto de erro amigável a partir da resposta da API
 function api_erro($r, $padrao = 'Não foi possível concluir.') {
     if ($r['status'] === 0) {
-        return 'A API não respondeu. Ela está rodando?';
+        return 'A API não respondeu. Se ela estava parada, aguarde cerca de 1 minuto e tente de novo.';
     }
     if (is_string($r['dados']['detail'] ?? null)) {
         return $r['dados']['detail'];
@@ -68,4 +74,25 @@ function api_erro($r, $padrao = 'Não foi possível concluir.') {
         return 'Dados inválidos. Confira os campos e o formato (datas AAAA-MM-DD, horário HH:MM).';
     }
     return $padrao;
+}
+
+
+// ---------- Proteção contra CSRF nos formulários de administração ----------
+function csrf_token() {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION['csrf_admin'])) {
+        $_SESSION['csrf_admin'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_admin'];
+}
+
+function csrf_campo() {
+    return '<input type="hidden" name="csrf" value="' . csrf_token() . '">';
+}
+
+function csrf_valido() {
+    return isset($_POST['csrf'], $_SESSION['csrf_admin'])
+        && hash_equals($_SESSION['csrf_admin'], (string) $_POST['csrf']);
 }

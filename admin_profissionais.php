@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/api_client.php';
+require_once __DIR__ . '/conexao.php';
 
 /* IDs dos usuários que podem gerenciar profissionais.
    TROQUE pelo id da sua conta na tabela de usuários. */
@@ -37,6 +38,12 @@ function avisar($tipo, $texto) {
 /* ---------- AÇÕES ---------- */
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    if (!csrf_valido()) {
+        avisar('erro', 'Sessão expirada. Recarregue a página e tente de novo.');
+        header('Location: ' . 'admin_profissionais.php');
+        exit;
+    }
 
     $acao = $_POST['acao'] ?? '';
     $id   = (int) ($_POST['id'] ?? 0);
@@ -124,11 +131,11 @@ $resposta  = api_listar();
 $apiOk     = $resposta['status'] === 200 && is_array($resposta['dados']);
 $lista     = $apiOk ? $resposta['dados'] : [];
 
+$tituloPagina = "Gerenciar profissionais";
 include __DIR__ . '/includes/header.php';
 
 ?>
 
-<link rel="stylesheet" href="../css/estilo.css">
 
 <style>
 .adm-wrap { width: 90%; max-width: 1080px; margin: 40px auto 70px; }
@@ -201,7 +208,7 @@ include __DIR__ . '/includes/header.php';
 
     <?php if (!$apiOk): ?>
         <div class="adm-aviso erro">
-            Não consegui falar com a API. Abra o <strong>iniciar_api.bat</strong> e recarregue a página.
+            Não consegui falar com a API. Se ela estava parada, espere cerca de 1 minuto e recarregue a página.
         </div>
     <?php endif; ?>
 
@@ -213,6 +220,7 @@ include __DIR__ . '/includes/header.php';
         <h2><?= $editar ? 'Editar profissional' : 'Novo profissional' ?></h2>
 
         <form method="post" class="adm-form">
+            <?= csrf_campo() ?>
 
             <input type="hidden" name="acao" value="salvar">
             <input type="hidden" name="id" value="<?= $editar ? (int) $editar['id'] : 0 ?>">
@@ -335,12 +343,14 @@ include __DIR__ . '/includes/header.php';
                     <a class="mini" href="admin_profissionais.php?editar=<?= (int) $p['id'] ?>">Editar</a>
 
                     <form method="post">
+            <?= csrf_campo() ?>
                         <input type="hidden" name="acao" value="alternar">
                         <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
                         <button class="mini"><?= $ativo ? 'Ocultar' : 'Mostrar' ?></button>
                     </form>
 
                     <form method="post" onsubmit="return confirm('Excluir este profissional de vez? Isso não pode ser desfeito.')">
+            <?= csrf_campo() ?>
                         <input type="hidden" name="acao" value="excluir">
                         <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
                         <button class="mini perigo">Excluir</button>

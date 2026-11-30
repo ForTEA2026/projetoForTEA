@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/api_client.php';
+require_once __DIR__ . '/conexao.php';
 
 /* Mesmos admins do admin_profissionais.php. Troque pelo id da sua conta. */
 $ADMIN_IDS = [7];
@@ -136,6 +137,12 @@ $voltar   = 'admin_dados.php?t=' . $t;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    if (!csrf_valido()) {
+        avisar('erro', 'Sessão expirada. Recarregue a página e tente de novo.');
+        header('Location: ' . $voltar);
+        exit;
+    }
+
     $acao = $_POST['acao'] ?? '';
     $id   = (int) ($_POST['id'] ?? 0);
 
@@ -222,11 +229,11 @@ $resposta = api_t_listar($t, $filtrosAtivos);
 $apiOk    = $resposta['status'] === 200 && is_array($resposta['dados']);
 $lista    = $apiOk ? $resposta['dados'] : [];
 
+$tituloPagina = "Gerenciar dados";
 include __DIR__ . '/includes/header.php';
 
 ?>
 
-<link rel="stylesheet" href="../css/estilo.css">
 
 <style>
 .adm-wrap { width: 92%; max-width: 1180px; margin: 40px auto 70px; }
@@ -304,7 +311,8 @@ include __DIR__ . '/includes/header.php';
 
         <h2><?= $editar ? 'Editar registro' : 'Novo registro' ?> · <?= e($cfg['titulo']) ?></h2>
 
-        <form method="post" action="admin_dados.php?t=<?= e($t) ?>" class="adm-form">
+        <form method="post" action="admin_dados.php?t=<?= e($t) ?>
+            <?= csrf_campo() ?>" class="adm-form">
 
             <input type="hidden" name="acao" value="salvar">
             <input type="hidden" name="id" value="<?= $editar ? (int) $editar['id'] : 0 ?>">
@@ -407,7 +415,8 @@ include __DIR__ . '/includes/header.php';
                                 <a class="mini" href="admin_dados.php?<?= e($qs) ?>">Editar</a>
                             <?php endif; ?>
 
-                            <form method="post" action="admin_dados.php?t=<?= e($t) ?>" onsubmit="return confirm('Excluir este registro? Isso não pode ser desfeito.')">
+                            <form method="post" action="admin_dados.php?t=<?= e($t) ?>
+            <?= csrf_campo() ?>" onsubmit="return confirm('Excluir este registro? Isso não pode ser desfeito.')">
                                 <input type="hidden" name="acao" value="excluir">
                                 <?php if ($temChave): ?>
                                     <input type="hidden" name="item_id" value="<?= (int) $linha['item_id'] ?>">
