@@ -311,8 +311,8 @@ include __DIR__ . '/includes/header.php';
 
         <h2><?= $editar ? 'Editar registro' : 'Novo registro' ?> · <?= e($cfg['titulo']) ?></h2>
 
-        <form method="post" action="admin_dados.php?t=<?= e($t) ?>
-            <?= csrf_campo() ?>" class="adm-form">
+        <form method="post" action="admin_dados.php?t=<?= e($t) ?>" class="adm-form">
+            <?= csrf_campo() ?>
 
             <input type="hidden" name="acao" value="salvar">
             <input type="hidden" name="id" value="<?= $editar ? (int) $editar['id'] : 0 ?>">
@@ -415,8 +415,8 @@ include __DIR__ . '/includes/header.php';
                                 <a class="mini" href="admin_dados.php?<?= e($qs) ?>">Editar</a>
                             <?php endif; ?>
 
-                            <form method="post" action="admin_dados.php?t=<?= e($t) ?>
-            <?= csrf_campo() ?>" onsubmit="return confirm('Excluir este registro? Isso não pode ser desfeito.')">
+                            <form method="post" action="admin_dados.php?t=<?= e($t) ?>" onsubmit="return confirm('Excluir este registro? Isso não pode ser desfeito.')">
+            <?= csrf_campo() ?>
                                 <input type="hidden" name="acao" value="excluir">
                                 <?php if ($temChave): ?>
                                     <input type="hidden" name="item_id" value="<?= (int) $linha['item_id'] ?>">
